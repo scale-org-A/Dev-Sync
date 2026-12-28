@@ -1,0 +1,90 @@
+{
+  "register": "Success",
+  "createGroup": "Success",
+  "logActivity": {
+    "id": "69b238dc29310741e8153af8",
+    "userId": "69b238dc29310741e8153af6",
+    "username": "lead1773287643984",
+    "groupId": "69b238dc29310741e8153af7",
+    "fileName": "TestFile.java",
+    "filePath": "/src/main/java/TestFile.java",
+    "activityNote": "Implemented test method",
+    "branchName": "main",
+    "loggedAt": "2026-03-12T03:54:04.735341900Z"
+  },
+  "getActivities": {
+    "content": [
+      {
+        "id": "69b238dc29310741e8153af8",
+        "userId": "69b238dc29310741e8153af6",
+        "username": "lead1773287643984",
+        "groupId": "69b238dc29310741e8153af7",
+        "fileName": "TestFile.java",
+        "filePath": "/src/main/java/TestFile.java",
+        "activityNote": "Implemented test method",
+        "branchName": "main",
+        "loggedAt": "2026-03-12T03:54:04.735Z"
+      }
+    ],
+    "pageable": {
+      "pageNumber": 0,
+      "pageSize": 30,
+      "sort": {
+        "empty": false,
+        "sorted": true,
+        "unsorted": false
+      },
+      "offset": 0,
+      "unpaged": false,
+      "paged": true
+    },
+    "totalPages": 1,
+    "totalElements": 1,
+    "last": true,
+    "size": 30,
+    "number": 0,
+    "sort": {
+      "empty": false,
+      "sorted": true,
+      "unsorted": false
+    },
+    "numberOfElements": 1,
+    "first": true,
+    "empty": false
+  },
+  "syncGit": {
+    "message": "Commit sync completed"
+  },
+  "getBranches": [],
+  "analyzePrediction": {
+    "message": "Analysis started. Results will be available shortly via WebSocket or /predictions endpoint."
+  },
+  "getPredictions": {
+    "content": [],
+    "pageable": {
+      "pageNumber": 0,
+      "pageSize": 20,
+      "sort": {
+        "empty": true,
+        "sorted": false,
+        "unsorted": true
+      },
+      "offset": 0,
+      "unpaged": false,
+      "paged": true
+    },
+    "totalPages": 0,
+    "totalElements": 0,
+    "last": true,
+    "size": 20,
+    "number": 0,
+    "sort": {
+      "empty": true,
+      "sorted": false,
+      "unsorted": true
+    },
+    "numberOfElements": 0,
+    "first": true,
+    "empty": true
+  }
+}

@@ -1,0 +1,36 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+### Maven ###
+.mvn/wrapper/maven-wrapper.properties
+
+### Environment ###
+.env
+*.env
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Git Repos (cloned by JGit) ###
+repos/
+git-cache/
+
+### Logs ###
+logs/
+*.log

@@ -1,0 +1,36 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - de.flapdoodle.embed.mongo.spring.autoconfigure.EmbeddedMongoAutoConfiguration
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/devsync_test
+      auto-index-creation: true
+
+  cache:
+    type: simple
+
+logging:
+  level:
+    com.devsync: DEBUG
+    root: WARN
+
+jwt:
+  # 512-bit secret (64 bytes) — required by HS512. Generated via: openssl rand -base64 64
+  secret: dGVzdC1zZWNyZXQta2V5LXZlcnktbG9uZy1mb3ItdGVzdGluZy1wdXJwb3Nlcy10aGlzLWlzLWEtNjQtYnl0ZS1zZWNyZXQta2V5LWZvci1IUzUxMg==
+  expiry-ms: 3600000
+  refresh-expiry-ms: 86400000
+
+devsync:
+  base-url: http://localhost:8080
+  git:
+    repos-base-path: /tmp/devsync-test-repos
+  prediction:
+    interval-ms: 99999999
+  rate-limit:
+    capacity: 1000
+    refill-per-minute: 1000
+

@@ -1,0 +1,34 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/devsync_dev
+      auto-index-creation: true
+
+  # Use in-memory cache in dev (no Redis required)
+  cache:
+    type: simple
+
+logging:
+  level:
+    com.devsync: DEBUG
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
+    org.springframework.security: DEBUG
+
+devsync:
+  git:
+    repos-base-path: C:/tmp/devsync-repos
+
+management:
+  health:
+    redis:
+      enabled: false
+
+server:
+  error:
+    include-message: always
+    include-stacktrace: always

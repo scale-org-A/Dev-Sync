@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: devsync
+
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/devsync}
+      auto-index-creation: true   # Creates @Indexed annotations automatically on startup
+    # Redis is disabled for local dev; uncomment and set env vars for production:
+    # redis:
+    #   host: ${SPRING_DATA_REDIS_HOST:localhost}
+    #   port: ${SPRING_DATA_REDIS_PORT:6379}
+    #   password: ${SPRING_DATA_REDIS_PASSWORD:redis123}
+    #   timeout: 2000ms
+
+  cache:
+    type: simple   # Use in-memory cache for local dev; switch to 'redis' in production
+
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+
+  # Open-Session-In-View equivalent is not needed for MongoDB
+  # but we explicitly disable any lingering JPA config
+  jpa:
+    open-in-view: false
+
+server:
+  port: 8080
+  compression:
+    enabled: true
+  error:
+    include-message: never   # Don't leak stack traces to the client
+
+jwt:
+  secret: ${JWT_SECRET:ZGV2c3luY0xvY2FsU2VjcmV0S2V5Rm9yRGV2ZWxvcG1lbnRPbmx5Tm90Rm9yUHJvZHVjdGlvblVzZUF0QWxsWFhY}
+  expiry-ms: 86400000         # 24 hours
+  refresh-expiry-ms: 604800000 # 7 days
+
+devsync:
+  prediction:
+    interval-ms: ${PREDICTION_INTERVAL_MS:7200000}  # 2 hours default
+  git:
+    repos-base-path: ${GIT_REPOS_PATH:/app/repos}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  rate-limit:
+    capacity: 100              # requests per window
+    refill-per-minute: 100
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: DevSync
+    version: 1.0.0
+
+logging:
+  level:
+    com.devsync: INFO
+    org.springframework.data.mongodb: WARN
+    org.springframework.security: WARN

@@ -1,0 +1,71 @@
+version: '3.9'
+
+services:
+
+  # ─────────────────────────────────────────────
+  # MongoDB — Primary datastore
+  # ─────────────────────────────────────────────
+  mongodb:
+    image: mongo:7.0
+    container_name: devsync-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-devsync}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-devsync123}
+      MONGO_INITDB_DATABASE: devsync
+    volumes:
+      - mongo-data:/data/db
+      - ./mongodb/init.js:/docker-entrypoint-initdb.d/init.js:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─────────────────────────────────────────────
+  # Redis — Caching layer
+  # ─────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: devsync-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: redis-server --requirepass ${REDIS_PASSWORD:-redis123} --appendonly yes
+    volumes:
+      - redis-data:/data
+
+  # ─────────────────────────────────────────────
+  # DevSync Application
+  # ─────────────────────────────────────────────
+  app:
+    build:
+      context: .
+      target: runtime
+    container_name: devsync-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATA_MONGODB_URI: mongodb://${MONGO_USER:-devsync}:${MONGO_PASSWORD:-devsync123}@mongodb:27017/devsync?authSource=admin
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-redis123}
+      JWT_SECRET: ${JWT_SECRET}
+      APP_BASE_URL: ${APP_BASE_URL:-http://localhost:8080}
+      GIT_REPOS_PATH: /app/repos
+    volumes:
+      - git-repos:/app/repos
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+volumes:
+  mongo-data:
+  redis-data:
+  git-repos:
